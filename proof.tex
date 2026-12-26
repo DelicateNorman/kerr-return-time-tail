@@ -1,0 +1,229 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Long returns from the Kerr throat},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}KERR SPACETIME \quad / \quad TIMELIKE SCATTERING}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+{\sffamily\color{green}RESEARCH NOTE \quad / \quad ASYMPTOTICS AND AN OPEN QUESTION}\par
+{\Huge\bfseries\color{ink} Long returns from the Kerr throat\par}
+{\large Xinglang Zhang \quad and \quad Zhiqing Cui}\par
+\subt{One clock, two singular limits}
+A marginally bound particle can spend a long time near an unstable spherical orbit. What does a sample of such delays look like when the spin also varies? We find an inverse cube for the integrated tail and a negative correction enhanced by two logarithms. One logarithm comes from the radial integral. The other comes from integrating across angular momenta near a triple radial root.
+
+Set $G=c_{\rm light}=M=1$, $0<a<1$, $k=\sqrt{1-a^2}$, $r=1+X$. Consider unit-rest-mass Kerr geodesics of energy $E=1$ from infinity. Write $\ell=L_z$, $q=Q\ge0$, $L=\sqrt{\ell^2+q}$, $\mu=\ell/L$, and
+\[
+ u=6-L^2,\qquad b=a\ell-2,\qquad \Delta=X^2-k^2.
+\]
+Select $-1\le u\le1$. Take Mino time $\lambda$ zero at periapsis, with polar phase $\phi$. The separated equations (see [1]) reduce to
+\begin{align*}
+ R(X)&=(2X+X^2-b-k^2)^2-\Delta\big[r^2+q+(\ell-a)^2\big],&
+ (dX/d\lambda)^2&=R(X),\\
+ \cos\theta&=(\sqrt q/L)\sin(L\lambda+\phi),&
+ \frac{dt_{\rm BL}}{d\lambda}&=\frac{2r(2X-b)}{\Delta}+r^2+2r+a^2\cos^2\theta.
+\end{align*}
+Keep only returns with largest real root $x$ of $R$ simple and $k<x<c=1/100$. Let $D$ be elapsed Boyer--Lindquist time between inbound and outbound crossings of $X=c$. This is a coordinate-time interval, without any photon propagation or self-force correction. Define
+\[
+ V(t)=\int_{\rm returns}\mathbf1_{\{D>t\}}\dd a\dd(L^2)\dd\mu\,\frac{\dd\phi}{2\pi},
+ \quad -1\le\mu\le1,\quad 0\le\phi<2\pi.
+\]
+We choose a flat spin measure and the angular-momentum measure motivated by an isotropic full loss cone [2]. We do not normalize after the cuts.
+\subt{Result and open question}
+For natural logarithms we obtain
+\[
+ \boxed{\, t^4 V(t)=At-K\log^2t+O(\log t)\,},\quad
+ A=32\zeta(3)\int_0^1\!\sqrt{\frac u{6-u}}\dd u,\quad
+ K=\frac{256\zeta(3)}{\sqrt6}.
+\]
+Does the remainder have the form $B\log t+C+H t^{-2/3}+o(t^{-2/3})$ with $H\ne0$? If so, determine the three constants. The fractional power is a candidate from the width of the critical region. Its survival after integration is open.
+\page{1 \quad Coordinates across the capture boundary}
+A cubic identity and its expansion about the turning point are
+\begin{align*}
+ R(X)&=(2X-b)^2-(4-u-2X)(X^2-k^2),\\
+ R(x+y)&=y\big[2y^2+(6x+u)y+xm\big],\qquad m=R'(x)/x.
+\end{align*}
+Use $d=4-u-2x$, $\sigma=1+\sqrt{1+x}$, $h=2-b/x$. Then
+\[
+ k^2=x^2 z,\qquad z=1-h^2/d,\qquad
+ m=-2d+4h+2xh^2/d .
+\]
+As $|h|<\sqrt d$, positivity of $m$ forces $h>h_*=d/\sigma$. Introduce
+\[
+ \delta=\sigma^2-d=u+3x+2\sqrt{1+x}-2,\qquad
+ H_0=\sqrt d-h_*=\frac{\sqrt d\,\delta}{\sigma(\sigma+\sqrt d)},\qquad
+ w=\frac{h-h_*}{H_0}.
+\]
+Thus the allowed domain is exactly
+\[
+ 0<x<c,\quad -1\le u\le1,\quad\delta>0,\quad 0<w<1 .
+\]
+Indeed, $\delta>0$ implies $u>-4x$ and $6x+u>2x$. With $m>0$ the expansion excludes a larger root. Also $0< b/x<0.6$, giving $0<\ell=(2+b)/a<2.01$ and $q>0$ throughout. The radial path from infinity is future directed since $2X-b>0$ outside the turning point. Apart from null sets, the reconstruction is one-to-one.
+
+At fixed $k,u$ one has $b_x=m/(2h)$ by implicit differentiation. At fixed $x,u$ one has $|k\,\partial_w k|=x^2 h H_0/d$. Consequently the exact measure after suppressing the unit phase factor is
+\[
+ \frac{k\dd k\dd b\dd u}{(1-k^2)\sqrt{6-u}}=
+ \frac{x^2 m H_0}{2d(1-x^2z)\sqrt{6-u}}\dd x\dd w\dd u .
+\]
+All measure transformations use absolute Jacobians. In particular the spin factor contributes one power of $k$.
+
+Write $U=x+\max(u,0)$, $p=1+\log(1/w)$. Comparability constants below are positive and uniform on this domain. We have
+\[
+ 6x+u\asymp U,\quad H_0\asymp\delta\lesssim U,\quad
+ m=w H_0[4+2x(h+h_*)/d]\asymp w\delta.
+\]
+For negative $u$, replacing $\delta$ by $U$ in a lower bound for $m$ could miss an additional singularity at the edge of the allowed domain.
+\page{2 \quad Where can long returns occur?}
+Use $Y=X/x\ge1$. The positive time integrand before multiplication by $\dd\lambda$ is bounded by $C_1/(xY)$ since $1-z=h^2/d\ge d/\sigma^2$ is bounded below. The exact radial differential on one leg is
+\[
+ |\dd\lambda|=
+ \frac{\dd Y}{\sqrt{(Y-1)[m+(6x+u)(Y-1)+2x(Y-1)^2]}}.
+\]
+This gives the uniform bounds
+\[
+ D\lesssim\frac{1+\log_+(U/\delta)+\log(1/w)}{x\sqrt U},\qquad
+ \dd V_{\rm input}\lesssim x^2w\delta^2\dd x\dd w\dd u .
+\]
+Here $\log_+ v=\max(0,\log v)$ and the phase average is understood. For $1<Y<2$ use $\int_0^1 [v(v+m/U)]^{-1/2}\dd v=2\operatorname{asinh}\sqrt{U/m}$. For $Y\ge2$ the integrand after removing $1/(x\sqrt U)$ is $O(Y^{-2})$.
+
+\subt{Negative and small positive $u$}
+For $u<0$ set $v=\delta/x$ at fixed $x$. Then $0<v<4$, $\dd u=x\dd v$. A return counted in the tail satisfies
+\[
+ x\lesssim t^{-2/3}\left[p+\log_+(1/v)\right]^{2/3}.
+\]
+The density is bounded by $C_2 x^5 w v^2$ in $(x,w,v)$. Integration gives $O(t^{-4})$ since the weighted fourth moment of the logarithms is finite.
+
+For $u\ge0$ we have $\delta\asymp U$. On $x\ge u$ integrate over an interval of $u$ of length at most $x$ with $x\lesssim(p/t)^{2/3}$. This again gives $O(t^{-4})$. On $x<u$ the bounds simplify to $x\lesssim p/(t\sqrt u)$ and density $O(x^2 u^2 w)$. For every fixed $J>0$ this gives
+\[
+ \int_{0<u<(J/t)^{2/3},\,x<u}\mathbf1_{\{D>t\}}\dd V_{\rm input}
+ \ \lesssim\ t^{-3}\int_0^{(J/t)^{2/3}}\sqrt u\dd u=O_J(t^{-4}).
+\]
+Thus the two terms in the stated expansion are determined by $T=tu^{3/2}\ge J$, with $J$ sufficiently large. We retain the full $x$ range in that calculation.
+
+\subt{A scale for the unresolved term}
+In the transition $u\asymp x\asymp t^{-2/3}$, we have $k\lesssim x^{3/2}$, $b\lesssim x^2$ and weighted volume of order $t^{-4}$ on fixed interior scaled boxes. A relative correction of order $x$ here has size $t^{-14/3}$ in $V$. This scaling argument alone does not decide the proposed fractional correction.
+\page{3 \quad The first radial logarithm}
+Take $0<u\le1$, $\epsilon=x/u\le c/4$. A bar denotes evaluation at $x=0$ with $u,w$ fixed. Put $\beta=2-h$, $n=m/u$. With respect to $\dd x\dd w\dd u$ the density is
+\[
+ x^2u^2\,[j(u,w)+O(\epsilon w)],\qquad
+ j=\frac{\bar m\,\bar H_0}{2\bar d\, u^2\sqrt{6-u}}\asymp w .
+\]
+Indeed $H_0/u$ is a smooth positive factor times $\delta/u=1+O(\epsilon)$, and $n/\bar n=1+O(\epsilon)$ for $\bar n\asymp w$. Also $\beta-\bar\beta,z-\bar z=O(x)$.
+Define
+\[
+ Q_0(Y)=\sqrt{(Y-1)(\bar n+Y-1)},\quad
+ N_0(Y)=\frac{4(2Y-\bar\beta)}{Y^2-\bar z},\quad
+ F(u,w)=\int_1^\infty \frac{N_0(Y)}{Q_0(Y)}\dd Y\asymp p .
+\]
+We claim, uniformly in phase,
+\[
+ x\sqrt u\,D=F-8\epsilon\log(1/\epsilon)+
+ O\left(\epsilon p+x\log(1/\epsilon)\right). \tag{1}
+\]
+Indeed, the exact denominator replacing $Q_0$ is
+\[
+ Q=\sqrt{(Y-1)\{n+(1+6\epsilon)(Y-1)+2\epsilon(Y-1)^2\}} .
+\]
+The two-leg numerator in $x\sqrt u\,D$ is $4(1+xY)(2Y-\beta)/(Y^2-z)$ plus a bounded multiple of $x$ from the regular terms. On $1<Y<2$ the ratio $Q/Q_0=1+O(\epsilon)$ and the numerator changes by $O(x)$. The integrated error here is $O(\epsilon p)$.
+
+For $2\le Y\le c/x$ the numerator differs from $N_0$ by $O(x)$. As $Q\gtrsim Y\sqrt{1+\epsilon Y}$, its effect is $O(x[1+\log(1/\epsilon)])$. Set $M_0=\min(c/x,1/\epsilon)$, so $c/\epsilon\le M_0\le1/\epsilon$. The exact and model integrals with numerator $N_0$ beyond $M_0$ cost $O(\epsilon)$. Up to $M_0$, starting at $Y=2$,
+\[
+ \frac{Q^2}{Q_0^2}=1+2\epsilon Y+O(\epsilon),\quad
+ \frac{Q_0}{Q}=1-\epsilon Y+O(\epsilon+\epsilon^2 Y^2),
+ \qquad \frac{N_0}{Q_0}=\frac8{Y^2}+O(Y^{-3}).
+\]
+The remainder integrates to $O(\epsilon)$ and the product contributes $-8\epsilon\log M_0$ to the difference, proving (1).
+\page{4 \quad Integrating a moving threshold}
+Fix $u>0$ with $T=tu^{3/2}\ge J$ and write $s=tx\sqrt u=\epsilon T$. The rough delay bound gives $s\le C_3 p$ for any counted orbit. The density after this change is bounded by $C_4 t^{-3}\sqrt u\,s^2(1+s/T)^2w$. In the sector $p>\sqrt T$ the integral in $w,s$ is therefore
+\[
+ O(t^{-3}\sqrt u/T)
+\]
+by exponential decay of $w\dd w$ in $p$. We may likewise extend integrals of $j F^3$ over the omitted sector at cost $O(1/T)$ in their coefficient.
+
+For $p\le\sqrt T$ choose $C_3$ large enough to include $2F$ in $[0,C_3p]$. Enlarge $J$ so that this interval gives $s/T\le c/4$. In it the sign test $D>t$ is the positivity of
+\[
+ F-s(1+8\log T/T)+E,\qquad
+ |E|\le C_5(p^2+up\log T)/T=:e .
+\]
+This follows from (1), using $s|\log s|\lesssim p^2$. For $J$ large, $e<F/2$ since $F\asymp p$. Hence the allowed set contains the interval from zero to $(F-e)/(1+8\log T/T)$ and is contained in the one ending at $(F+e)/(1+8\log T/T)$, ignoring endpoints. This uses no monotonicity of the exact delay.
+
+The leading density in $s$ is $t^{-3}\sqrt u\,j s^2$. The $O(\epsilon w)$ error in its coefficient integrates to $O(1/T)$ after removing $t^{-3}\sqrt u$, using $\int_0^1 wp^4\dd w<\infty$. Cubing the interval endpoints, the error from $e$ integrates to $O((1+u\log T)/T)$. Since $(\log T/T)^2=O(1/T)$ we get the marginal density
+\[
+ \frac{\dd V(t)}{\dd u}
+ =t^{-3}\sqrt u\left[
+ I(u)\left(1-\frac{24\log T}{T}\right)
+ +O\left(\frac{1+u\log T}{T}\right)\right],
+ \qquad I(u)=\frac13\int_0^1 j F^3\dd w .
+\]
+The notation on the left means the integral over $x,w,\phi$ at that $u$.
+
+\subt{Why averaging the polar term is unnecessary so far}
+Only the bound $0\le\cos^2\theta\le1$ entered (1). Thus even a fixed periapsis phase gives the same two terms. At finer orders it is necessary to justify any averaging used inside the indicator.
+\page{5 \quad Exact normalization and the second logarithm}
+Compute $I$ with the homogeneous radial model
+\[
+ R_0(X)=(2X-b)^2-(4-u)(X^2-k^2),\qquad b>\sqrt u\,k>0 .
+\]
+Write $x>x_2$ for its roots. Then $x>k$ and $x_2\ge k$, by the quadratic formula and $R_0(k)\ge0$. In this model $b=x\bar\beta$, $k=x\sqrt{\bar z}$ with exactly $0<w<1$ as before, $x$ now unrestricted above. Indeed $2x-b>0$ by the root formula and $R'_0(x)>0$ is equivalent to $\bar h>\bar h_*$. Conversely this parametrization gives two distinct roots, $b>0$ and positive discriminant. Its measure $k\dd k\dd b/\sqrt{6-u}$ is exactly $x^2u^2j\dd x\dd w$. The model duration is
+\[
+ D_0=4\int_x^\infty\frac{2X-b}{X^2-k^2}\frac{\dd X}{\sqrt{R_0(X)}}=
+ \frac F{x\sqrt u}=\frac4k\operatorname{atanh}\frac{\sqrt u\,k}b .
+\]
+For the last equality split the rational factor into poles at $\pm k$ and substitute $v^2=(X-x)/(X-x_2)$. The integral including the factor $4$ gives $4/k$ times the sum of inverse hyperbolic tangents with arguments
+\[
+ \frac{2k-b}{\sqrt u(x-k)},\qquad
+ \frac{2k+b}{\sqrt u(x+k)} .
+\]
+Their squared values are $(x_2\mp k)/(x\mp k)$ respectively. The addition formula and $R_0(x)=0$ give the stated argument, also by continuity when $b=2k$.
+
+Integrating the model tail either in $x$ or over the interval $\sqrt u\,k<b<\sqrt u\,k\coth(kt/4)$ yields
+\[
+ \frac{\sqrt u}{t^3}I(u)=\frac{\sqrt u}{t^3\sqrt{6-u}}
+ \int_0^\infty v^2[\coth(v/4)-1]\dd v,\qquad
+ I(u)=\frac{32\zeta(3)}{\sqrt{6-u}},
+\]
+using the positive geometric series in $\exp(-v/2)$.
+The main term in the marginal in Section 4 integrates to $A/t^3+O_J(t^{-4})$ after extending down to zero. The integrated error is $O_J(t^{-4}\log t)$. In the correction replace $I(u)$ by $I(0)$ at the same cost since $I(u)-I(0)=O(u)$. Finally
+\[
+ \int_{(J/t)^{2/3}}^1\frac{\log(tu^{3/2})}{u}\dd u
+ =\tfrac13(\log^2t-\log^2J).
+\]
+Together with Section 2 this proves the expansion with $K=8I(0)$. \hfill$\square$
+\page{6 \quad Numerical checks and physical scope}
+\includegraphics[width=\linewidth]{throat.png}
+
+{\small\color{ink}Figure 1. Coordinate time from entry to exit at $w=0.4$, $\phi=0.3$ radians. The solid curve is $\delta=0$. The dashed line marks $u=0$. The color range is clipped. At fixed positive $u$ long delays persist to very small $x$. At fixed negative $u$ the domain ends at a positive $x$. The image is a slice through the integration variables, with spin and inclination varying across it.}
+
+\subt{Independent numerical tests}
+The two constants are approximately $11.045000197587$ and $125.628844993329$. The supplied programs check the radial algebra, the integration measure and rounded constants. They also compare two-leg integration of the equations of motion against quadrature, including cases on both sides of $u=0$. For the quadrature, set $Y=1+[m/(6x+u)]\sinh^2 v$ to regularize the endpoint. If $\Lambda$ is the positive Mino duration on one leg, the complete angular contribution is
+\[
+ \frac{a^2 q}{L^2}\left[\Lambda-\frac{\cos(2\phi)\sin(2L\Lambda)}{2L}\right].
+\]
+The term with the sine is uniformly bounded, but replacing it by its mean inside a sharp threshold needs an error bound. No numerical fit to $B,C,H$ enters our theorem.
+
+\subt{Connection with spherical orbits}
+At $a=1$, $b=u=0$ the root at $X=0$ is triple and $\mu=\sqrt{2/3}$. The critical angle in [3] concerns the spherical-orbit radii. Our observable instead integrates delays over the returning side of that boundary. Stellar supply need not realize the chosen measure, especially with diffusion [4]. Null geodesic arrival times within a photon ring [5] also use a different selection and measure.
+
+{\small
+[1] R. Fujita and W. Hikida, \href{https://arxiv.org/abs/0906.1420v2}{arXiv:0906.1420v2}, Sections 2 and 3.1.\par
+[2] T. Singh and M. Kesden, \href{https://arxiv.org/abs/2306.08054v2}{arXiv:2306.08054v2}, Eq. (21).\par
+[3] S. Hod, \href{https://arxiv.org/abs/1707.05680v1}{arXiv:1707.05680v1}, Eqs. (23)--(25).\par
+[4] W. Xin, \href{https://arxiv.org/abs/2608.16779v2}{arXiv:2608.16779v2}, inclination diffusion.\par
+[5] R.-Q. Pan, \href{https://arxiv.org/abs/2611.41131v2}{arXiv:2611.41131v2}, near-extremal photon rings.\par
+}
+\end{document}
